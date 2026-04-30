@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+     <script src="https://unpkg.com/aframe-troika-text/dist/aframe-troika-text.min.js"></script>
+    <script src="https://unpkg.com/aframe-event-set-component@5.x.x/dist/aframe-event-set-component.min.js"></script>
+</head>
+<body>
+
+<!-- PANTALLA DE ENTRADA — desbloquea el audio -->
+<div id="enter-screen" style="
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #000; z-index: 9999;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-family: Georgia, serif;">
+    <h1 style="color: #f0c060; font-size: 2.2rem; letter-spacing: 0.15em; margin-bottom: 0.3em;">
+        KANYE WEST
+    </h1>
+    <p style="color: #aaa; font-size: 1rem; letter-spacing: 0.2em; margin-bottom: 2.5em;">
+        MUSEUM · GALERÍA VR
+    </p>
+    <button id="enter-btn" style="
+        background: transparent;
+        border: 1px solid #f0c060;
+        color: #f0c060;
+        font-family: Georgia, serif;
+        font-size: 1rem;
+        letter-spacing: 0.3em;
+        padding: 0.9em 2.8em;
+        cursor: pointer;
+        transition: all 0.3s;">
+        ENTRAR
+    </button>
+</div>
+
+<script>
+    document.getElementById('enter-btn').addEventListener('click', function () {
+        // Desbloquear AudioContext
+        var AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+            var ctx = new AudioContext();
+            ctx.resume().then(function () { ctx.close(); });
+        }
+        // Ocultar pantalla de entrada
+        document.getElementById('enter-screen').style.display = 'none';
+
+        // Reiniciar todos los elementos de audio para que se carguen correctamente
+        document.querySelectorAll('audio').forEach(function(a) {
+            a.load();
+        });
+    });
+</script>
+    <a-assets>
+        <img src="./IMAGEN/industrial2.jpg" id="Industrial2">
+        <img src="./IMAGEN/suelo.jpg" id="Suelo">
+        <img src="./IMAGEN/the-college-dropout.jpg" id="Album1">
+        <img src="./IMAGEN/Late Registration .jpg"          id="Album02">
+        <img src="./IMAGEN/Graduation.jpg"                  id="Album03">
+        <img src="./IMAGEN/808s & Heartbreak.jpg"           id="Album04">
+        <img src="./IMAGEN/my beautiful dark twisted .jpg"  id="Album05">
+        <img src="./IMAGEN/Yeezus.jpg"                      id="Album06">
+        <img src="./IMAGEN/The Life Of Pablo.jpg"           id="Album07">
+        <img src="./IMAGEN/Ye.jpg"                          id="Album08">
+        <img src="./IMAGEN/Jesus is king.jpg"               id="Album09">
+        <img src="./IMAGEN/Donda.jpg"                       id="Album10">
+        <img src="./IMAGEN/Vultures.jpg"                    id="Album11">
+        <img src="./IMAGEN/Bully.jpg"                       id="Album12">
+
+        <!-- modelos 3d  -->
+        <a-asset-item id="Oso" src="IMAGEN/dropout_bear.glb"></a-asset-item>
+
+        <!-- AUDIOS — rutas relativas a la carpeta IMAGEN donde tienes los mp3 -->
+        <audio id="audio-dropout"      src="IMAGEN/The-college-dropout.mp3"             preload="auto"></audio>
+        <audio id="audio-yeezus"       src="IMAGEN/Yeezus.mp3"                          preload="auto"></audio>
+        <audio id="audio-ye"           src="IMAGEN/Ye.mp3"                              preload="auto"></audio>
+        <audio id="audio-vultures"     src="IMAGEN/Vultures.mp3"                        preload="auto"></audio>
+        <audio id="audio-808"          src="IMAGEN/808-and-heartbreak.mp3"              preload="auto"></audio>
+        <audio id="audio-bully"        src="IMAGEN/Bully.mp3"                            preload="auto"></audio>
+        <audio id="audio-late-reg"     src="IMAGEN/Late.Registration.mp3"               preload="auto"></audio>
+        <audio id="audio-graduation"   src="IMAGEN/Graduation.mp3"                      preload="auto"></audio>
+        <audio id="audio-jesus"        src="IMAGEN/Jesus-is-king.mp3"                   preload="auto"></audio>
+        <audio id="audio-mbdtf"        src="IMAGEN/my-beautiful-dark-twisted-fanatasy.mp3" preload="auto"></audio>
+        <audio id="audio-pablo"        src="IMAGEN/The-Life-Of-Pablo.mp3"               preload="auto"></audio>
+        <audio id="audio-donda"        src="IMAGEN/Donda.mp3"                            preload="auto"></audio>
+    </a-assets>
+
+<a-scene>
+    <!-- CONTROL DE CAMARA -->
+    <a-entity camera look-controls position="0 1.6 2.5">
+        <a-cursor fuse="true" fuse-timeout="1500"></a-cursor>
+    </a-entity>
+
+    <!-- ═══════════════════════════════════════
+         MURO FRENTE
+    ═══════════════════════════════════════ -->
+
+    <!-- Album 1: The College Dropout (2004) — CON AUDIO -->
+    <a-plane id="album01-plane" src="#Album1" geometry="height: 1.5" position="-3.00995 1.6 -4"
+        sound="src: #audio-dropout; autoplay: false; loop: false"
+        album-sound="audioId: audio-dropout"
+        event-set__enter="_event: mouseenter; _target: #info01; visible: true"
+        event-set__leave="_event: mouseleave; _target: #info01; visible: false">
+        <a-text id="info01"
+            troika-text="align: center; depthOffset: -0.5; fontSize: 0.09; color: #ffffff; outlineWidth: 0.003; outlineColor: #000000; value: The College Dropout\nKanye West · 2004\nDebut histórico del rap introspectivo"
+            visible="false"
+            text="align: center; wrapCount: 22"
+            position="0 -1.18 0.05"
+            geometry="primitive: plane; height: 0.62; width: 1.85"
+            material="opacity: 0.97; color: #050e1a; metalness: 0.8; roughness: 0.1; emissive: #0a1428; emissiveIntensity: 0.2">
+            <a-entity></a-entity>
+        </a-text>
+    </a-plane>
+    <a-entity position="-3.00995 2.55 -3.98">
+        <a-plane width="1.9" height="0.42" color="#0d1b2a"
+            material="opacity: 0.97; roughness: 0.15; metalness: 0.6"
+            position="0 0 0">
+        </a-plane>
+        <a-text value="The College Dropout · 2004"
+            align="center" color="#f0c060" width="2.8"
+            position="0 0 0.01">
+        </a-text>
+    </a-entity>
+    <a-light type="spot" position="-3.00995 3.8 -3.5"
+        light="color: #ffc800; intensity: 1.8; distance: 4; angle: 35; penumbra: 0.18"
+        rotation="-70 0 0">
+    </a-light>
+
+    <!-- Album 2: Late Registration (2005) — CON AUDIO -->
+    <a-plane id="album02-plane" src="#Album02" geometry="height: 1.5" position="-0.22496 1.6 -4"
+        sound="src: #audio-late-reg; autoplay: false; loop: false"
+        album-sound="audioId: audio-late-reg"
+        event-set__enter="_event: mouseenter; _target: #info02; visible: true"
+        event-set__leave="_event: mouseleave; _target: #info02; visible: false">
+        <a-text id="info02"
+            troika-text="align: center; depthOffset: -0.5; fontSize: 0.09; color: #ffffff; outlineWidth: 0.003; outlineColor: #000000; value: Late Registration\nKanye West · 2005\nOrquestaciones y crítica social"
+            visible="false"
+            text="align: center; wrapCount: 22"
+            position="0 -1.18 0.05"
+            geometry="primitive: plane; height: 0.62; width: 1.85"
+            material="opacity: 0.97; color: #050e1a; metalness: 0.8; roughness: 0.1; emissive: #0a1428; emissiveIntensity: 0.2">
+            <a-entity></a-entity>
+        </a-text>
+    </a-plane>
+    <a-entity position="-0.22496 2.55 -3.98">
+        <a-plane width="1.9" height="0.42" color="#0d1b2a"
+            material="opacity: 0.97; roughness: 0.15; metalness: 0.6"
+            position="0 0 0">
+        </a-plane>
+        <a-text value="Late Registration · 2005"
+            align="center" color="#f0c060" width="2.8"
+            position="0 0 0.01">
+        </a-text>
+    </a-entity>
+    <a-light type="spot" position="-0.22496 3.8 -3.5"
+        light="color: #ffc800; intensity: 1.8; distance: 4; angle: 35; penumbra: 0.18"
+        rotation="-70 0 0">
+    </a-light>
+
+    <!-- Album 3: Graduation (2007) — CON AUDIO -->
+    <a-plane id="album03-plane" src="#Album03" geometry="height: 1.5" position="3.10068 1.6 -4"
+        sound="src: #audio-graduation; autoplay: false; loop: false"
+        album-sound="audioId: audio-graduation"
+        event-set__enter="_event: mouseenter; _target: #info03; visible: true"
+        event-set__leave="_event: mouseleave; _target: #info03; visible: false">
+        <a-text id="info03"
+            troika-text="align: center; depthOffset: -0.5; fontSize: 0.09; color: #ffffff; outlineWidth: 0.003; outlineColor: #000000; value: Graduation\nKanye West · 2007\nPop electrónico y grandiosidad épica"
+            visible="false"
+            text="align: center; wrapCount: 22"
+            position="0 -1.18 0.05"
+            geometry="primitive: plane; height: 0.62; width: 1.85"
+            material="opacity: 0.97; color: #050e1a; metalness: 0.8; roughness: 0.1; emissive: #0a1428; emissiveIntensity: 0.2">
+            <a-entity></a-entity>
+        </a-text>
+    </a-plane>
+    <a-entity position="3.10068 2.55 -3.98">
+        <a-plane width="1.9" height="0.42" color="#0d1b2a"
+            material="opacity: 0.97; roughness: 0.15; metalness: 0.6"
+            position="0 0 0">
+        </a-plane>
+        <a-text value="Graduation · 2007"
+            align="center" color="#f0c060" width="2.8"
+            position="0 0 0.01">
+        </a-text>
+    </a-entity>
+    <a-light type="spot" position="3.10068 3.8 -3.5"
+        light="color: #ffc800; intensity: 1.8; distance: 4; angle: 35; penumbra: 0.18"
+        rotation="-70 0 0">
+    </a-light>
+
+    <!-- ═══════════════════════════════════════
+         MURO DERECHO
+    ═══════════════════════════════════════ -->
+
+    <!-- Album 4: 808s & Heartbreak (2008) — CON AUDIO -->
+    <a-plane id="album04-plane" src="#Album04" geometry="height: 1.5" position="4.5 1.6 -2.70429" rotation="0 -90 0"
+        sound="src: #audio-808; autoplay: false; loop: false"
+        album-sound="audioId: audio-808"
+        event-set__enter="_event: mouseenter; _target: #info04; visible: true"
+        event-set__leave="_event: mouseleave; _target: #info04; visible: false">
+        <a-text id="info04"
+            troika-text="align: center; depthOffset: -0.5; fontSize: 0.09; color: #ffffff; outlineWidth: 0.003; outlineColor: #000000; value: 808s &amp; Heartbreak\nKanye West · 2008\nLuto, autotune y melancolía electrónica"
+            visible="false"
+            text="align: center; wrapCount: 22"
+            position="0 -1.18 0.05"
+            geometry="primitive: plane; height: 0.62; width: 1.85"
+            material="opacity: 0.97; color: #050e1a; metalness: 0.8; roughness: 0.1; emissive: #0a1428; emissiveIntensity: 0.2">
+            <a-entity></a-entity>
+        </a-text>
+    </a-plane>
+    <a-entity position="4.48 2.55 -2.70429" rotation="0 -90 0">
+        <a-plane width="1.9" height="0.42" color="#0d1b2a"
+            material="opacity: 0.97; roughness: 0.15; metalness: 0.6"
+            position="0 0 0">
+        </a-plane>
+        <a-text value="808s &amp; Heartbreak · 2008"
+            align="center" color="#f0c060" width="2.8"
+            position="0 0 0.01">
+        </a-text>
+    </a-entity>
+    <a-light type="spot" position="4.0 3.8 -2.70429"
+        lookat-pos="target: 4.5 1.6 -2.70429"
+        light="color: #ffc800; intensity: 1.8; distance: 4; angle: 35; penumbra: 0.18">
+    </a-light>
+
+    <!-- Album 5: My Beautiful Dark Twisted Fantasy (2010) — CON AUDIO -->
+    <a-plane id="album05-plane" src="#Album05" geometry="height: 1.5" position="4.5 1.6 -0.07678" rotation="0 -90 0"
+        sound="src: #audio-mbdtf; autoplay: false; loop: false"
+        album-sound="audioId: audio-mbdtf"
+        event-set__enter="_event: mouseenter; _target: #info05; visible: true"
+        event-set__leave="_event: mouseleave; _target: #info05; visible: false">
+        <a-text id="info05"
+            troika-text="align: center; depthOffset: -0.5; fontSize: 0.09; color: #ffffff; outlineWidth: 0.003; outlineColor: #000000; value: My Beautiful Dark Twisted Fantasy\nKanye West · 2010\nMaximalism y obra cumbre del rap"
+            visible="false"
+            text="align: center; wrapCount: 24"
+            position="0 -1.18 0.05"
+            geometry="primitive: plane; height: 0.62; width: 1.85"
+            material="opacity: 0.97; color: #050e1a; metalness: 0.8; roughness: 0.1; emissive: #0a1428; emissiveIntensity: 0.2">
+            <a-entity></a-entity>
+        </a-text>
+    </a-plane>
+    <a-entity position="4.48 2.55 -0.07678" rotation="0 -90 0">
+        <a-plane width="3.2" height="0.42" color="#0d1b2a"
+            material="opacity: 0.97; roughness: 0.15; metalness: 0.6"
+            position="0 0 0">
+        </a-plane>
+        <a-text value="My Beautiful Dark Twisted Fantasy · 2010"
+            align="center" color="#f0c060" width="3.2"
+            position="0 0 0.01">
+        </a-text>
+    </a-entity>
+    <a-light type="spot" position="4.0 3.8 -0.07678"
+        lookat-pos="target: 4.5 1.6 -0.07678"
+        light="color: #ffc800; intensity: 1.8; distance: 4; angle: 35; penumbra: 0.18">
+    </a-light>
+
+    <!-- Album 6: Yeezus (2013) — CON AUDIO -->
+    <a-plane id="album06-plane" src="#Album06" geometry="height: 1.5" position="4.5 1.6 2.90658" rotation="0 -90 0"
+        sound="src: #audio-yeezus; autoplay: false; loop: false"
+        album-sound="audioId: audio-yeezus"
+        event-set__enter="_event: mouseenter; _target: #info06; visible: true"
+        event-set__leave="_event: mouseleave; _target: #info06; visible: false">
+        <a-text id="info06"
+            troika-text="align: center; depthOffset: -0.5; fontSize: 0.09; color: #ffffff; outlineWidth: 0.003; outlineColor: #000000; value: Yeezus\nKanye West · 2013\nIndustrial, punk y provocación"
+            visible="false"
+            text="align: center; wrapCount: 22"
+            position="0 -1.18 0.05"
+            geometry="primitive: plane; height: 0.62; width: 1.85"
+            material="opacity: 0.97; color: #050e1a; metalness: 0.8; roughness: 0.1; emissive: #0a1428; emissiveIntensity: 0.2">
+            <a-entity></a-entity>
+        </a-text>
+    </a-plane>
+    <a-entity position="4.48 2.55 2.90658" rotation="0 -90 0">
+        <a-plane width="1.9" height="0.42" color="#0d1b2a"
+            material="opacity: 0.97; roughness: 0.15; metalness: 0.6"
+            position="0 0 0">
+        </a-plane>
+        <a-text value="Yeezus · 2013"
+            align="center" color="#f0c060" width="2.8"
+            position="0 0 0.01">
+        </a-text>
+    </a-entity>
+    <a-light type="spot" position="4.0 3.8 2.90658"
+        lookat-pos="target: 4.5 1.6 2.90658"
+        light="color: #ffc800; intensity: 1.8; distance: 4; angle: 35; penumbra: 0.18">
+    </a-light>
+
+    <!-- ═══════════════════════════════════════
+         MURO TRASERO
+    ═══════════════════════════════════════ -->
+
+    <!-- Album 7: The Life of Pablo (2016) — CON AUDIO -->
+    <a-plane id="album07-plane" src="#Album07" geometry="height: 1.5" position="3.35916 1.6 4.9" rotation="0 180 0"
+        sound="src: #audio-pablo; autoplay: false; loop: false"
+        album-sound="audioId: audio-pablo"
+        event-set__enter="_event: mouseenter; _target: #info07; visible: true"
+        event-set__leave="_event: mouseleave; _target: #info07; visible: false">
+        <a-text id="info07"
+            troika-text="align: center; depthOffset: -0.5; fontSize: 0.09; color: #ffffff; outlineWidth: 0.003; outlineColor: #000000; value: The Life of Pablo\nKanye West · 2016\nGospel, caos creativo y confesión"
+            visible="false"
+            text="align: center; wrapCount: 22"
+            position="0 -1.18 0.05"
+            geometry="primitive: plane; height: 0.62; width: 1.85"
+            material="opacity: 0.97; color: #050e1a; metalness: 0.8; roughness: 0.1; emissive: #0a1428; emissiveIntensity: 0.2">
+            <a-entity></a-entity>
+        </a-text>
+    </a-plane>
+    <a-entity position="3.35916 2.55 4.88" rotation="0 180 0">
+        <a-plane width="1.9" height="0.42" color="#0d1b2a"
+            material="opacity: 0.97; roughness: 0.15; metalness: 0.6"
+            position="0 0 0">
+        </a-plane>
+        <a-text value="The Life of Pablo · 2016"
+            align="center" color="#f0c060" width="2.8"
+            position="0 0 0.01">
+        </a-text>
+    </a-entity>
+    <a-light type="spot" position="3.35916 3.8 4.4"
+        light="color: #ffc800; intensity: 1.8; distance: 4; angle: 35; penumbra: 0.18"
+        rotation="-70 180 0">
+    </a-light>
+
+    <!-- Album 8: Ye (2018) — CON AUDIO -->
+    <a-plane id="album08-plane" src="#Album08" geometry="height: 1.5" position="0.1662 1.6 4.9" rotation="0 180 0"
+        sound="src: #audio-ye; autoplay: false; loop: false"
+        album-sound="audioId: audio-ye"
+        event-set__enter="_event: mouseenter; _target: #info08; visible: true"
+        event-set__leave="_event: mouseleave; _target: #info08; visible: false">
+        <a-text id="info08"
+            troika-text="align: center; depthOffset: -0.5; fontSize: 0.09; color: #ffffff; outlineWidth: 0.003; outlineColor: #000000; value: Ye\nKanye West · 2018\nIntimidad en la montaña, salud mental"
+            visible="false"
+            text="align: center; wrapCount: 22"
+            position="0 -1.18 0.05"
+            geometry="primitive: plane; height: 0.62; width: 1.85"
+            material="opacity: 0.97; color: #050e1a; metalness: 0.8; roughness: 0.1; emissive: #0a1428; emissiveIntensity: 0.2">
+            <a-entity></a-entity>
+        </a-text>
+    </a-plane>
+    <a-entity position="0.1662 2.55 4.88" rotation="0 180 0">
+        <a-plane width="1.9" height="0.42" color="#0d1b2a"
+            material="opacity: 0.97; roughness: 0.15; metalness: 0.6"
+            position="0 0 0">
+        </a-plane>
+        <a-text value="Ye · 2018"
+            align="center" color="#f0c060" width="2.8"
+            position="0 0 0.01">
+        </a-text>
+    </a-entity>
+    <a-light type="spot" position="0.1662 3.8 4.4"
+        light="color: #ffc800; intensity: 1.8; distance: 4; angle: 35; penumbra: 0.18"
+        rotation="-70 180 0">
+    </a-light>
+
+    <!-- Album 9: Jesus Is King (2019) — CON AUDIO -->
+    <a-plane id="album09-plane" src="#Album09" geometry="height: 1.5" position="-3.00995 1.6 4.9" rotation="0 180 0"
+        sound="src: #audio-jesus; autoplay: false; loop: false"
+        album-sound="audioId: audio-jesus"
+        event-set__enter="_event: mouseenter; _target: #info09; visible: true"
+        event-set__leave="_event: mouseleave; _target: #info09; visible: false">
+        <a-text id="info09"
+            troika-text="align: center; depthOffset: -0.5; fontSize: 0.09; color: #ffffff; outlineWidth: 0.003; outlineColor: #000000; value: Jesus Is King\nKanye West · 2019\nDevoción gospel y redención espiritual"
+            visible="false"
+            text="align: center; wrapCount: 22"
+            position="0 -1.18 0.05"
+            geometry="primitive: plane; height: 0.62; width: 1.85"
+            material="opacity: 0.97; color: #050e1a; metalness: 0.8; roughness: 0.1; emissive: #0a1428; emissiveIntensity: 0.2">
+            <a-entity></a-entity>
+        </a-text>
+    </a-plane>
+    <a-entity position="-3.00995 2.55 4.88" rotation="0 180 0">
+        <a-plane width="1.9" height="0.42" color="#0d1b2a"
+            material="opacity: 0.97; roughness: 0.15; metalness: 0.6"
+            position="0 0 0">
+        </a-plane>
+        <a-text value="Jesus Is King · 2019"
+            align="center" color="#f0c060" width="2.8"
+            position="0 0 0.01">
+        </a-text>
+    </a-entity>
+    <a-light type="spot" position="-3.00995 3.8 4.4"
+        light="color: #ffc800; intensity: 1.8; distance: 4; angle: 35; penumbra: 0.18"
+        rotation="-70 180 0">
+    </a-light>
+
+    <!-- ═══════════════════════════════════════
+         MURO IZQUIERDO
+    ═══════════════════════════════════════ -->
+
+    <!-- Album 10: Donda (2021) — CON AUDIO -->
+    <a-plane id="album10-plane" src="#Album10" geometry="height: 1.5" position="-4.84748 1.6 3.05095" rotation="0 90 0"
+        sound="src: #audio-donda; autoplay: false; loop: false"
+        album-sound="audioId: audio-donda"
+        event-set__enter="_event: mouseenter; _target: #info10; visible: true"
+        event-set__leave="_event: mouseleave; _target: #info10; visible: false">
+        <a-text id="info10"
+            troika-text="align: center; depthOffset: -0.5; fontSize: 0.09; color: #ffffff; outlineWidth: 0.003; outlineColor: #000000; value: Donda\nKanye West · 2021\nHomenaje póstumo a su madre Donda West"
+            visible="false"
+            text="align: center; wrapCount: 22"
+            position="0 -1.18 0.05"
+            geometry="primitive: plane; height: 0.62; width: 1.85"
+            material="opacity: 0.97; color: #050e1a; metalness: 0.8; roughness: 0.1; emissive: #0a1428; emissiveIntensity: 0.2">
+            <a-entity></a-entity>
+        </a-text>
+    </a-plane>
+    <a-entity position="-4.82 2.55 3.05095" rotation="0 90 0">
+        <a-plane width="1.9" height="0.42" color="#0d1b2a"
+            material="opacity: 0.97; roughness: 0.15; metalness: 0.6"
+            position="0 0 0">
+        </a-plane>
+        <a-text value="Donda · 2021"
+            align="center" color="#f0c060" width="2.8"
+            position="0 0 0.01">
+        </a-text>
+    </a-entity>
+    <a-light type="spot" position="-4.34 3.8 3.05095"
+        lookat-pos="target: -4.84748 1.6 3.05095"
+        light="color: #ffc800; intensity: 1.8; distance: 4; angle: 35; penumbra: 0.18">
+    </a-light>
+
+    <!-- Album 11: Vultures (2024) — CON AUDIO -->
+    <a-plane id="album11-plane" src="#Album11" geometry="height: 1.5" position="-4.84748 1.6 0.13067" rotation="0 90 0"
+        sound="src: #audio-vultures; autoplay: false; loop: false"
+        album-sound="audioId: audio-vultures"
+        event-set__enter="_event: mouseenter; _target: #info11; visible: true"
+        event-set__leave="_event: mouseleave; _target: #info11; visible: false">
+        <a-text id="info11"
+            troika-text="align: center; depthOffset: -0.5; fontSize: 0.09; color: #ffffff; outlineWidth: 0.003; outlineColor: #000000; value: Vultures\nYe &amp; Ty Dolla $ign · 2024\nRap maximalista y polémica mediática"
+            visible="false"
+            text="align: center; wrapCount: 22"
+            position="0 -1.18 0.05"
+            geometry="primitive: plane; height: 0.62; width: 1.85"
+            material="opacity: 0.97; color: #050e1a; metalness: 0.8; roughness: 0.1; emissive: #0a1428; emissiveIntensity: 0.2">
+            <a-entity></a-entity>
+        </a-text>
+    </a-plane>
+    <a-entity position="-4.82 2.55 0.13067" rotation="0 90 0">
+        <a-plane width="1.9" height="0.42" color="#0d1b2a"
+            material="opacity: 0.97; roughness: 0.15; metalness: 0.6"
+            position="0 0 0">
+        </a-plane>
+        <a-text value="Vultures · 2024"
+            align="center" color="#f0c060" width="2.8"
+            position="0 0 0.01">
+        </a-text>
+    </a-entity>
+    <a-light type="spot" position="-4.34 3.8 0.13067"
+        lookat-pos="target: -4.84748 1.6 0.13067"
+        light="color: #ffc800; intensity: 1.8; distance: 4; angle: 35; penumbra: 0.18">
+    </a-light>
+
+    <!-- Album 12: Bully (2025) — CON AUDIO -->
+    <a-plane id="album12-plane" src="#Album12" geometry="height: 1.5" position="-4.84748 1.6 -3.05398" rotation="0 90 0"
+        sound="src: #audio-bully; autoplay: false; loop: false"
+        album-sound="audioId: audio-bully"
+        event-set__enter="_event: mouseenter; _target: #info12; visible: true"
+        event-set__leave="_event: mouseleave; _target: #info12; visible: false">
+        <a-text id="info12"
+            troika-text="align: center; depthOffset: -0.5; fontSize: 0.09; color: #ffffff; outlineWidth: 0.003; outlineColor: #000000; value: Bully\nYe · 2025\nConfrontación, identidad y controversia"
+            visible="false"
+            text="align: center; wrapCount: 22"
+            position="0 -1.18 0.05"
+            geometry="primitive: plane; height: 0.62; width: 1.85"
+            material="opacity: 0.97; color: #050e1a; metalness: 0.8; roughness: 0.1; emissive: #0a1428; emissiveIntensity: 0.2">
+            <a-entity></a-entity>
+        </a-text>
+    </a-plane>
+    <a-entity position="-4.82 2.55 -3.05398" rotation="0 90 0">
+        <a-plane width="1.9" height="0.42" color="#0d1b2a"
+            material="opacity: 0.97; roughness: 0.15; metalness: 0.6"
+            position="0 0 0">
+        </a-plane>
+        <a-text value="Bully · 2025"
+            align="center" color="#f0c060" width="2.8"
+            position="0 0 0.01">
+        </a-text>
+    </a-entity>
+    <a-light type="spot" position="-4.34 3.8 -3.05398"
+        lookat-pos="target: -4.84748 1.6 -3.05398"
+        light="color: #ffc800; intensity: 1.8; distance: 4; angle: 35; penumbra: 0.18">
+    </a-light>
+
+    <script>
+      AFRAME.registerComponent('lookat-pos', {
+        schema: { target: {type: 'vec3'} },
+        init: function () {
+          var el = this.el;
+          var t = this.data.target;
+          var pos = el.getAttribute('position');
+          var dir = new THREE.Vector3(t.x - pos.x, t.y - pos.y, t.z - pos.z).normalize();
+          var euler = new THREE.Euler();
+          var quat = new THREE.Quaternion();
+          var from = new THREE.Vector3(0, 0, -1);
+          quat.setFromUnitVectors(from, dir);
+          euler.setFromQuaternion(quat, 'YXZ');
+          el.setAttribute('rotation', {
+            x: THREE.MathUtils.radToDeg(euler.x),
+            y: THREE.MathUtils.radToDeg(euler.y),
+            z: THREE.MathUtils.radToDeg(euler.z)
+          });
+        }
+      });
+
+      // Componente de audio usando HTML Audio directamente (más compatible con Netlify)
+      AFRAME.registerComponent('album-sound', {
+        schema: { audioId: { type: 'string' } },
+        init: function () {
+          var el = this.el;
+          var audioId = this.data.audioId;
+
+          el.addEventListener('mouseenter', function () {
+            // Parar todos los audios
+            document.querySelectorAll('audio').forEach(function(a) {
+              a.pause();
+              a.currentTime = 0;
+            });
+            // Reproducir el de este álbum directamente desde el elemento HTML
+            var audio = document.getElementById(audioId);
+            if (audio) {
+              audio.play().catch(function(e) { console.warn('Audio blocked:', e); });
+            }
+          });
+
+          el.addEventListener('mouseleave', function () {
+            var audio = document.getElementById(audioId);
+            if (audio) {
+              audio.pause();
+              audio.currentTime = 0;
+            }
+          });
+        }
+      });
+    </script>
+
+    
+
+    <!-- ═══════════════════════════════════════
+         ENTORNO — Suelo, paredes y techo
+    ═══════════════════════════════════════ -->
+    <a-plane src="#Suelo" rotation="-90 0 0" scale="10 10 10" material="repeat: 5 5; shader: standard"></a-plane>
+    <a-plane src="#Industrial2" position="-5 2 0" rotation="0 90 0" width="10" height="4" material="src: #Industrial2; shader: standard"></a-plane>
+    <a-plane src="#Industrial2" position="5 2 0" rotation="0 -90 0" width="10" height="4" material="src: #Industrial2; shader: standard"></a-plane>
+    <a-plane src="#Industrial2" position="0 2 5" rotation="0 -180 0" width="10" height="4" material="src: #Industrial2; shader: standard"></a-plane>
+    <a-plane src="#Industrial2" position="0 2 -5" rotation="0 0 0" width="10" height="4" material="src: #Industrial2; shader: standard"></a-plane>
+    <a-plane src="#Industrial2" position="0 4 0" rotation="90 0 0" width="10" height="10" material="src: #Industrial2; shader: standard"></a-plane>
+
+    <!-- Luz ambiental general -->
+    <a-light type="ambient" light="intensity: 0.35; color: #ffe8c0"></a-light>
+
+    <!-- ═══ ILUMINACIÓN CENTRAL LUJOSA ═══ -->
+    <!-- Chandelier central principal -->
+    <a-light type="point" position="0 3.6 0"
+        light="color: #fff5d6; intensity: 2.2; distance: 9; decay: 1.6">
+    </a-light>
+    <!-- Halo suave adicional para calidez -->
+    <a-light type="point" position="0 3.8 0"
+        light="color: #ffcc66; intensity: 1.0; distance: 12; decay: 1.2">
+    </a-light>
+    <!-- Luces secundarias en las 4 esquinas del techo para uniformidad lujosa -->
+    <a-light type="point" position="-3 3.5 -3"
+        light="color: #fff0cc; intensity: 0.9; distance: 6; decay: 2">
+    </a-light>
+    <a-light type="point" position="3 3.5 -3"
+        light="color: #fff0cc; intensity: 0.9; distance: 6; decay: 2">
+    </a-light>
+    <a-light type="point" position="-3 3.5 3"
+        light="color: #fff0cc; intensity: 0.9; distance: 6; decay: 2">
+    </a-light>
+    <a-light type="point" position="3 3.5 3"
+        light="color: #fff0cc; intensity: 0.9; distance: 6; decay: 2">
+    </a-light>
+    <a-entity gltf-model="IMAGEN/dropout_bear.glb" rotation="0 8.806361311160753 0" position="0 1.51323 0"></a-entity>
+
+</a-scene>
+</body>
+</html>
